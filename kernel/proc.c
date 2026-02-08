@@ -5,6 +5,7 @@
 #include "spinlock.h"
 #include "proc.h"
 #include "defs.h"
+#include "kernel/getproc.h"
 
 struct cpu cpus[NCPU];
 
@@ -687,4 +688,50 @@ procdump(void)
     printf("%d %s %s", p->pid, state, p->name);
     printf("\n");
   }
+}
+
+int
+getprocs(uint64 addr)
+{
+  struct proc *p;
+  struct proc_info pinfo;
+  int count = 0; // Count a number of processes found
+  
+  // Loop through the process table (maximum NPROC is 64)
+  for(p = proc; p < &proc[NPROC]; p++){
+    acquire(&p->lock); // Lock for safe reading
+    
+    if(p->state != UNUSED){
+      // 1. Copy PID
+      pinfo.pid = p->pid;
+      
+      // 2. Copy Name
+      safestrcpy(pinfo.name, p->name, sizeof(pinfo.name));
+      
+      // 3. Copy Size
+      pinfo.size = p->sz;
+      
+      // 4. Convert State from enum to string (to match exercise output)
+      switch(p->state){
+        case SLEEPING: safestrcpy(pinfo.state, "sleep", sizeof(pinfo.state)); break;
+        case RUNNABLE: safestrcpy(pinfo.state, "run", sizeof(pinfo.state)); break;
+        case RUNNING:  safestrcpy(pinfo.state, "run", sizeof(pinfo.state)); break;
+        case ZOMBIE:   safestrcpy(pinfo.state, "zombie", sizeof(pinfo.state)); break;
+        default:       safestrcpy(pinfo.state, "???", sizeof(pinfo.state)); break;
+      }
+      
+      // 5. Copy this struct to User Space
+      // Calculate destination address: addr + (current position * struct size)
+      uint64 dst = addr + count * sizeof(struct proc_info);
+      
+      if(copyout(myproc()->pagetable, dst, (char *)&pinfo, sizeof(pinfo)) < 0){
+        release(&p->lock);
+        return -1; // Copy error
+      }
+      count++;
+    }
+    
+    release(&p->lock); // Unlock
+  }
+  return count; // Return the number of processes found
 }
