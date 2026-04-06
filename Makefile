@@ -148,6 +148,8 @@ UPROGS=\
 	$U/_hello\
 	$U/_add\
 	$U/_ps\
+	$U/_trace\
+	$U/_mmaptest\
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)

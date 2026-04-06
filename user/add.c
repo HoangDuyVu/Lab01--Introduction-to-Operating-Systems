@@ -4,11 +4,11 @@
 
 int main(int argc, char *argv[]) {
     if(argc < 3){
-        printf("Su dung: add <so1> <so2>\n");
+        printf("Usage: add <num1> <num2>\n");
         exit(1);
     }
 
-    // atoi là hàm chuyển từ chuỗi sang số có sẵn trong user/user.h
+    // atoi converts string to integer, available in user/user.h
     int a = atoi(argv[1]);
     int b = atoi(argv[2]);
 

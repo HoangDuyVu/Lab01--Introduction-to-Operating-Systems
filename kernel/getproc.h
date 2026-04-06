@@ -3,9 +3,9 @@
 
 struct proc_info {
   int pid;             // Process ID
-  char name[16];       // Tên process
-  char state[16];      // Trạng thái (run, sleep...)
-  uint64 size;         // Kích thước bộ nhớ
+  char name[16];       // Process name
+  char state[16];      // Process state (run, sleep...)
+  uint64 size;         // Memory size
 };
 
 #endif

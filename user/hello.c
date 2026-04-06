@@ -1,6 +1,6 @@
-#include "kernel/types.h" // Các định nghĩa kiểu dữ liệu [cite: 95]
-#include "kernel/stat.h"  // Các cấu trúc trạng thái tập tin [cite: 95]
-#include "user/user.h"    // Các nguyên mẫu hàm hệ thống (printf, exit...) [cite: 96]
+#include "kernel/types.h" // Data type definitions [cite: 95]
+#include "kernel/stat.h"  // File status structures [cite: 95]
+#include "user/user.h"    // System call prototypes (printf, exit...) [cite: 96]
 
 int main(int argc, char *argv[]) 
 {

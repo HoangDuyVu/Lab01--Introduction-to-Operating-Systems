@@ -19,7 +19,7 @@ sub entry {
     print " li a7, SYS_${name}\n";
     print " ecall\n";
     print " ret\n";
-}
+} 
 	
 entry("fork");
 entry("exit");
@@ -43,3 +43,6 @@ entry("sbrk");
 entry("pause");
 entry("uptime");
 entry("getprocs");
+entry("trace");
+entry("mmap");
+entry("munmap");
